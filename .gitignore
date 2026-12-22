@@ -11,9 +11,6 @@ scripts/
 # Exceto o script de build (sem credenciais) — precisa estar no repo para o Cloudflare Pages
 !scripts/build-pages.js
 
-# Fotos dos lotes (10.000+ arquivos, ~283MB) — vão para o Supabase Storage
-images/lotes/
-
 # Artefatos de build / cópias antigas
 dist/
 _arquivo/
