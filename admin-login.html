@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Entrar | Freitas Leilões</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=103">
+  <link rel="alternate icon" type="image/png" href="favicon.png?v=103">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=103">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://srxtmyhcfncscjvyibhg.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/styles.css?v=116">
+</head>
+<body>
+  <div class="container authwrap">
+    <div class="card">
+      <a class="brand" href="index.html" style="margin-bottom:1rem">
+        <img class="brand__logo" src="images/logo.webp" alt="" width="92" height="36">
+        <span class="brand__name">Leilão <strong>Oficial</strong></span>
+      </a>
+      <h1>Painel administrativo</h1>
+      <p class="muted">Acesso restrito.</p>
+      <form id="form-admin-login" novalidate>
+        <div class="field"><label for="admin-email">E-mail</label><input id="admin-email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="admin-pass">Senha</label><input id="admin-pass" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn--primary btn--block" type="submit">Entrar</button>
+        <p class="form__msg" id="admin-login-msg"></p>
+      </form>
+      <p class="form__alt"><a href="index.html">← Voltar ao site</a></p>
+    </div>
+  </div>
+
+  <script src="js/data.js?v=103"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase.js?v=103"></script>
+  <script src="js/auth.js?v=103"></script>
+  <script src="js/demo.js?v=103"></script>
+  <script src="js/store.js?v=105"></script>
+  <script src="js/admin.js?v=103"></script>
+</body>
+</html>
+

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lotes — Freitas Leilões</title>
+  <meta name="description" content="Todos os lotes disponíveis no Freitas Leilões: veículos, motos, pesados e náuticos.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=300">
+  <link rel="alternate icon" type="image/png" href="favicon.png?v=300">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=300">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://srxtmyhcfncscjvyibhg.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/styles.css?v=300">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="pagehead"><div class="container"><h1>Lotes disponíveis</h1><p>Encontre veículos, motos, pesados e náuticos em leilão.</p></div></div>
+
+  <section class="section">
+    <div class="container lots-layout">
+      <aside class="filters-side">
+        <div class="filters-side__head">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+          <h3>Filtrar lotes</h3>
+        </div>
+        <div class="filters-side__body">
+          <form id="lots-filters">
+            <fieldset>
+              <legend>Categoria</legend>
+              <label><input type="checkbox" data-f="cat" value="carro"> Veículos</label>
+              <label><input type="checkbox" data-f="cat" value="moto"> Motos</label>
+              <label><input type="checkbox" data-f="cat" value="pesado"> Pesados</label>
+              <label><input type="checkbox" data-f="cat" value="nautico"> Náuticos</label>
+              <label><input type="checkbox" data-f="cat" value="imovel"> Imóveis</label>
+              <label><input type="checkbox" data-f="cat" value="equipamento"> Equipamentos</label>
+            </fieldset>
+            <fieldset>
+              <legend>Faixa de preço</legend>
+              <div class="select-wrap">
+                <select id="f-price">
+                  <option value="">Qualquer valor</option>
+                  <option value="0-20000">Até R$ 20.000</option>
+                  <option value="20000-60000">R$ 20.000 a 60.000</option>
+                  <option value="60000-150000">R$ 60.000 a 150.000</option>
+                  <option value="150000-">Acima de R$ 150.000</option>
+                </select>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Data do leilão</legend>
+              <div class="select-wrap">
+                <select id="f-date"><option value="">Todas as datas</option></select>
+              </div>
+            </fieldset>
+            <button type="button" class="btn btn--ghost btn--block" id="filters-clear">Limpar filtros</button>
+          </form>
+        </div>
+      </aside>
+
+      <div class="lots-main">
+        <div class="tabs" id="lots-tabs" role="tablist" aria-label="Filtrar por categoria">
+          <button type="button" class="tabs__btn is-active" role="tab" aria-selected="true" data-cat="">Todos</button>
+          <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-cat="carro">Veículos</button>
+          <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-cat="moto">Motos</button>
+          <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-cat="pesado">Pesados</button>
+          <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-cat="nautico">Náuticos</button>
+          <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-cat="imovel">Imóveis</button>
+          <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-cat="equipamento">Bens Diversos</button>
+          <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-cat="__fav">Favoritos</button>
+        </div>
+        <div class="toolbar">
+          <form class="search" id="lots-search" role="search">
+            <input type="search" placeholder="Buscar por marca ou modelo…" aria-label="Buscar">
+            <button class="btn btn--primary" type="submit">Buscar</button>
+          </form>
+          <label class="sort">Ordenar
+            <select id="f-sort">
+              <option value="default">Padrão</option>
+              <option value="price-asc">Menor preço</option>
+              <option value="price-desc">Maior preço</option>
+              <option value="name">Nome (A–Z)</option>
+            </select>
+          </label>
+        </div>
+        <p id="lots-count"></p>
+        <div class="lots" id="lots-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js?v=300"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase.js?v=300"></script>
+  <script src="js/auth.js?v=300"></script>
+  <script src="js/store.js?v=300"></script>
+  <script src="js/site.js?v=300"></script>
+  <script src="js/timers.js?v=300"></script>
+  <script src="js/card.js?v=300"></script>
+  <script src="js/lotes.js?v=300"></script>
+</body>
+</html>
+
+

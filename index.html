@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leilões Freitas — Leilões de veículos, motos e pesados</title>
+  <meta name="description" content="Freitas Leilões: leilões online de veículos, motos, utilitários e náuticos. Lances abertos, lotes verificados e atendimento transparente.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=300">
+  <link rel="alternate icon" type="image/png" href="favicon.png?v=300">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=300">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://srxtmyhcfncscjvyibhg.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/styles.css?v=300">
+  <link rel="preload" as="image" href="images/banner-21150470-mobile.webp" media="(max-width:560px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/banner-21150470-desktop.webp" media="(min-width:561px)" fetchpriority="high">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="banners" aria-label="Destaques" aria-roledescription="carrossel">
+    <div class="banners__viewport">
+      <div class="banners__track" id="banners-track">
+        <a class="banner banner--promo" href="lotes?cat=carro" aria-label="Veículos retomados — leilão online">
+          <picture>
+            <source media="(max-width:560px)" srcset="images/banner-21150470-mobile.webp" width="780" height="280">
+            <img src="images/banner-21150470-desktop.webp" fetchpriority="high" decoding="async" alt="Veículos retomados: uma seleção de veículos para diferentes estilos e necessidades." width="1920" height="280">
+          </picture>
+        </a>
+        <a class="banner banner--promo" href="lotes?cat=imovel" aria-label="Imóveis em leilão">
+          <picture>
+            <source media="(max-width:560px)" srcset="images/banner-21218592-mobile.webp" width="780" height="280">
+            <img src="images/banner-21218592-desktop.webp" loading="lazy" decoding="async" alt="Imóveis em leilão: terrenos, casas e apartamentos em todo o Brasil." width="1920" height="280">
+          </picture>
+        </a>
+        <a class="banner banner--promo" href="lotes?cat=carro" aria-label="Veículos de seguradoras">
+          <picture>
+            <source media="(max-width:560px)" srcset="images/banner-21162523-mobile.webp" width="780" height="280">
+            <img src="images/banner-21162523-desktop.webp" loading="lazy" decoding="async" alt="Veículos de seguradoras: oportunidades para encontrar seu próximo veículo." width="1920" height="280">
+          </picture>
+        </a>
+        <a class="banner banner--promo" href="lotes?cat=imovel" aria-label="Imóveis retomados">
+          <picture>
+            <source media="(max-width:560px)" srcset="images/banner-21197966-mobile.webp" width="780" height="280">
+            <img src="images/banner-21197966-desktop.webp" loading="lazy" decoding="async" alt="Imóveis retomados: oportunidade de sair do aluguel com lances online." width="1920" height="280">
+          </picture>
+        </a>
+      </div>
+    </div>
+    <button class="banners__nav banners__nav--prev" id="banner-prev" aria-label="Banner anterior">‹</button>
+    <button class="banners__nav banners__nav--next" id="banner-next" aria-label="Próximo banner">›</button>
+    <div class="banners__dots" id="banners-dots" role="tablist" aria-label="Selecionar banner"></div>
+  </section>
+
+
+  <section class="finder" id="localizar">
+    <div class="container">
+      <div class="finder__card">
+        <h2>Localizar ofertas</h2>
+        <form class="search" action="lotes" method="get" role="search">
+          <input type="search" name="q" placeholder="Busque por marca ou modelo (ex.: Honda, Hilux…)" aria-label="Buscar por marca ou modelo">
+          <button class="btn btn--primary" type="submit">Localizar lotes</button>
+        </form>
+        <div class="finder__opts">
+          <div class="finder__cats">
+            <a class="chip" href="lotes?cat=imovel">Imóveis</a>
+            <a class="chip" href="lotes?cat=carro">Veículos</a>
+            <a class="chip" href="lotes?cat=equipamento">Equipamentos</a>
+            <a class="chip" href="lotes?cat=moto">Motos</a>
+            <a class="chip" href="lotes?cat=pesado">Pesados</a>
+          </div>
+          <div class="finder__field">
+            <label for="finder-date">Data do leilão</label>
+            <select id="finder-date" onchange="if(this.value){location.href='lotes?date='+encodeURIComponent(this.value)}">
+              <option value="">Todas</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="leiloes">
+    <div class="container">
+      <div class="section__head">
+        <h2>Próximos leilões</h2>
+        <a class="link" href="leiloes.html">Ver todos os eventos —</a>
+      </div>
+      <div class="events" id="upcoming-events">
+        <p class="empty">Carregando próximos leilões…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase" aria-label="Categorias em destaque">
+    <div class="container">
+      <div class="showcase__grid">
+        <a class="showcase__card" href="lotes?cat=imovel">
+          <img src="images/lotes/446343/foto_001.webp" alt="Imóveis em leilão" loading="lazy">
+          <div class="showcase__overlay">
+            <h3>Imóveis</h3>
+            <span>694 lotes disponíveis</span>
+          </div>
+        </a>
+        <a class="showcase__card" href="lotes?cat=carro">
+          <img src="images/lotes/447101/foto_001.webp" alt="Veículos em leilão" loading="lazy">
+          <div class="showcase__overlay">
+            <h3>Veículos</h3>
+            <span>376 lotes disponíveis</span>
+          </div>
+        </a>
+        <a class="showcase__card" href="lotes?cat=equipamento">
+          <img src="images/lotes/444565/foto_001.webp" alt="Equipamentos em leilão" loading="lazy">
+          <div class="showcase__overlay">
+            <h3>Equipamentos</h3>
+            <span>87 lotes disponíveis</span>
+          </div>
+        </a>
+        <a class="showcase__card" href="lotes?cat=moto">
+          <img src="images/lotes/447500/foto_001.webp" alt="Motos em leilão" loading="lazy">
+          <div class="showcase__overlay">
+            <h3>Motos</h3>
+            <span>18 lotes disponíveis</span>
+          </div>
+        </a>
+        <a class="showcase__card" href="lotes?cat=pesado">
+          <img src="images/lotes/447149/foto_001.webp" alt="Pesados em leilão" loading="lazy">
+          <div class="showcase__overlay">
+            <h3>Pesados</h3>
+            <span>8 lotes disponíveis</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="promos promos--single" aria-label="Campanha: veículos">
+    <div class="container">
+      <article class="promo-card promo-card--wide" style="position:relative;overflow:hidden;min-height:200px">
+        <img src="images/lotes/447475/foto_001.webp" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;z-index:0">
+        <div style="position:relative;z-index:1">
+          <span class="promo-card__badge">Documentação OK</span>
+          <h2 class="promo-card__title">Leilões de veículos<br><em>abaixo da tabela</em></h2>
+          <p class="promo-card__text">Veículos verificados, com documentação em dia e lances 100% online.</p>
+          <a class="btn btn--primary" href="lotes?cat=carro">Cadastre-se e participe</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__head">
+        <h2>Lotes em destaque</h2>
+        <div class="slider-ctrl">
+          <button class="slider-ctrl__btn" id="lots-prev" aria-label="Lotes anteriores">‹</button>
+          <button class="slider-ctrl__btn" id="lots-next" aria-label="Próximos lotes">›</button>
+          <a class="link" href="lotes.html">Ver todos —</a>
+        </div>
+      </div>
+      <div class="lot-slider__track" id="featured-grid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head"><h2>Leilões em destaque</h2></div>
+      <div id="auction-sections"></div>
+    </div>
+  </section>
+
+  <section class="banner-cta" aria-label="Banner profissional">
+    <div class="container">
+      <div class="banner-cta__card" style="background:linear-gradient(135deg,var(--navy) 0%,rgba(16,34,70,.85) 50%,var(--navy) 100%);overflow:hidden;position:relative">
+        <img class="banner-cta__bg" src="images/lotes/446924/foto_001.webp" alt="" loading="lazy" style="opacity:.3;object-fit:cover">
+        <div class="banner-cta__content">
+          <span class="banner-cta__badge">Oportunidade</span>
+          <h2>Arremate veículos com até <em>70% de desconto</em></h2>
+          <p>Veículos selecionados com documentação regularizada e lances 100% online.</p>
+          <a class="btn btn--primary" href="lotes?cat=carro">Ver veículos disponíveis</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promos promos--single" aria-label="Campanha: motos">
+    <div class="container">
+      <article class="promo-card promo-card--wide" style="position:relative;overflow:hidden;min-height:200px">
+        <img src="images/lotes/447500/foto_001.webp" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;z-index:0">
+        <div style="position:relative;z-index:1">
+          <span class="promo-card__badge">Pronta entrega</span>
+          <h2 class="promo-card__title">Motos em leilão<br><em>do trabalho à estrada</em></h2>
+          <p class="promo-card__text">Modelos populares e esportivas, com lance inicial acessível.</p>
+          <a class="btn btn--primary" href="lotes?cat=moto">Ver motos</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="como-funciona">
+    <div class="container">
+      <div class="section__head"><h2>Como funciona</h2></div>
+      <ol class="steps">
+        <li class="step"><span class="step__num">1</span><h3>Cadastre-se</h3><p>Crie sua conta gratuita e envie seus documentos para habilitação.</p></li>
+        <li class="step"><span class="step__num">2</span><h3>Escolha o lote</h3><p>Navegue pelos leilões, confira fotos, laudos e a descrição de cada lote.</p></li>
+        <li class="step"><span class="step__num">3</span><h3>Dê seu lance</h3><p>Participe em tempo real. Você é avisado sempre que for superado.</p></li>
+        <li class="step"><span class="step__num">4</span><h3>Arremate e retire</h3><p>Ganhou? Finalize o pagamento e combine a retirada com segurança.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="banner-cta" aria-label="Banner imóveis">
+    <div class="container">
+      <div class="banner-cta__card banner-cta__card--dark" style="background:linear-gradient(135deg,var(--navy) 0%,rgba(16,34,70,.85) 50%,var(--navy) 100%);overflow:hidden;position:relative">
+        <img class="banner-cta__bg" src="images/lotes/445463/foto_001.webp" alt="" loading="lazy" style="opacity:.3;object-fit:cover">
+        <div class="banner-cta__content">
+          <span class="banner-cta__badge">Imóveis</span>
+          <h2>Mais de 694 imóveis <em>em todo o Brasil</em></h2>
+          <p>Casas, apartamentos e terrenos com condições especiais e financiamento facilitado.</p>
+          <a class="btn btn--primary" href="lotes?cat=imovel">Ver imóveis</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promos promos--single" aria-label="Campanha: caminhões e utilitários">
+    <div class="container">
+      <article class="promo-card promo-card--wide">
+        <span class="promo-card__badge">Frota revisada</span>
+        <h2 class="promo-card__title">Caminhões e utilitários<br><em>para o seu negócio</em></h2>
+        <p class="promo-card__text">Pesados, vans e implementos prontos para arrematar.</p>
+        <a class="btn btn--primary" href="lotes?cat=pesado">Ver pesados</a>
+      </article>
+    </div>
+  </section>
+
+
+  <div id="site-footer"></div>
+
+  <script src="js/lots-data.js?v=999"></script>
+  <script src="js/data.js?v=999"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase.js?v=999"></script>
+  <script src="js/auth.js?v=999"></script>
+  <script src="js/store.js?v=999"></script>
+  <script src="js/site.js?v=999"></script>
+  <script src="js/timers.js?v=999"></script>
+  <script src="js/card.js?v=999"></script>
+  <script src="js/index.js?v=999"></script>
+  <script src="js/banners.js?v=999"></script>
+</body>
+</html>
+
+

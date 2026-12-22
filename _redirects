@@ -1,0 +1,2 @@
+# Roteamento /br/ gerenciado inteiramente pelo _worker.js.
+# (redirects anteriores para /br e /br/ removidos pois conflitavam com o worker)

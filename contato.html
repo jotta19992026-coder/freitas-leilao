@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato — Freitas Leilões</title>
+  <meta name="description" content="Fale com a nossa equipe.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=103">
+  <link rel="alternate icon" type="image/png" href="favicon.png?v=103">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=103">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://srxtmyhcfncscjvyibhg.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/styles.css?v=118">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="pagehead"><div class="container"><h1>Fale com a gente</h1><p>Atendimento de segunda a sexta, das 8h às 18h.</p></div></div>
+
+  <section class="section">
+    <div class="container about">
+      <div class="about__text">
+        <form id="form-contact" novalidate>
+          <div class="field"><label for="c-name">Nome</label><input id="c-name" required></div>
+          <div class="field"><label for="c-email">E-mail</label><input id="c-email" type="email" required></div>
+          <div class="field"><label for="c-msg">Mensagem</label><textarea id="c-msg" rows="5" required></textarea></div>
+          <button class="btn btn--primary" type="submit">Enviar mensagem</button>
+          <p class="form__msg" id="contact-msg"></p>
+        </form>
+      </div>
+      <div class="about__badges">
+        <div class="trust">E-mail<br><strong>atendimento@freitasleiloes.com.br</strong></div>
+        <div class="trust">Telefone<br><strong><a href="tel:+5551995134522">(51) 99513-4522</a></strong></div>
+        <div class="trust">WhatsApp<br><strong><a href="https://wa.me/5551995134522?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento%20sobre%20os%20leil%C3%B5es." target="_blank" rel="noopener">(51) 99513-4522</a></strong></div>
+        <div class="trust">Endereço<br><strong>BR 386, S/N — KM 431 — Nova Santa Rita — RS</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <iframe
+        src="https://www.google.com/maps?q=BR+386+KM+431+Nova+Santa+Rita+RS+Brasil&output=embed"
+        width="100%" height="380" style="border:0;border-radius:var(--radius);display:block"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Localização Freitas Leilões — BR 386, KM 431, Nova Santa Rita/RS">
+      </iframe>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js?v=103"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase.js?v=103"></script>
+  <script src="js/auth.js?v=103"></script>
+  <script src="js/site.js?v=110"></script>
+  <script src="js/forms.js?v=103"></script>
+</body>
+</html>
+
+

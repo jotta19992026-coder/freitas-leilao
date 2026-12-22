@@ -1,0 +1,52 @@
+# Secrets — NUNCA subir
+.env
+.env.*
+*.env
+
+# Credenciais admin
+ADMIN-LOGIN.txt
+
+# Scripts locais (seed, importação, Python) — só rodam na máquina, têm service role key
+scripts/
+# Exceto o script de build (sem credenciais) — precisa estar no repo para o Cloudflare Pages
+!scripts/build-pages.js
+
+# Fotos dos lotes (10.000+ arquivos, ~283MB) — vão para o Supabase Storage
+images/lotes/
+
+# Artefatos de build / cópias antigas
+dist/
+_arquivo/
+*.zip
+*.tar.gz
+
+# Docs internos de IA / deploy Vercel
+CONTEXTO-IA.md
+AGENTS.md
+DEPLOY-VERCEL.md
+vercel.json
+
+# wrangler.toml apenas para dev local — Cloudflare Pages usa dashboard
+wrangler.toml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Node
+node_modules/
+
+# Wrangler (Cloudflare local dev)
+.wrangler/
+
+# Test files
+test-lote.html
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code (config local)
+.claude/
