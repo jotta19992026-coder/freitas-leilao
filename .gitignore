@@ -17,11 +17,10 @@ _arquivo/
 *.zip
 *.tar.gz
 
-# Docs internos de IA / deploy Vercel
+# Docs internos de IA
 CONTEXTO-IA.md
 AGENTS.md
 DEPLOY-VERCEL.md
-vercel.json
 
 # wrangler.toml apenas para dev local — Cloudflare Pages usa dashboard
 wrangler.toml
