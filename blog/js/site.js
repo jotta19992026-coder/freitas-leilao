@@ -31,7 +31,7 @@
 
   function brandHTML(light) {
     return '<a class="brand' + (light ? ' brand--light' : '') + '" href="' + BASE + 'index.html" aria-label="Blog Freitas Leilões — início">' +
-      '<img class="brand__logo" src="' + BASE + 'images/logo-freitas.webp" alt="Freitas Leilões" width="153" height="60">' +
+      '<img class="brand__logo" src="' + BASE + 'images/Logo-Freitas-F-Branco.png" alt="Freitas Leilões" width="48" height="48">' +
       '<span class="brand__divider" aria-hidden="true"></span>' +
       '<span class="brand__text">' +
         '<span class="brand__name">Freitas Leilões</span>' +
