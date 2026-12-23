@@ -2,19 +2,25 @@
 (function () {
   'use strict';
 
+  var BASE = (function () {
+    var s = document.currentScript && document.currentScript.src || '';
+    var i = s.lastIndexOf('/js/');
+    return i > -1 ? s.substring(0, i + 1) : '';
+  })();
+
   var EMAIL = 'atendimento@freitasleiloes.com.br';
   var PHONE = '(11) 94726-1786';
   var PHONE_LINK = '+5511947261786';
   var WHATSAPP = 'https://wa.me/5511947261786?text=' + encodeURIComponent('Olá! Vim pelo Blog Freitas Leilões e tenho uma dúvida sobre leilões.');
 
   var NAV = [
-    ['home', '/br', 'Início'],
-    ['como-funciona', '/como-funciona.html', 'Como funciona'],
-    ['cadastro', '/cadastro.html', 'Cadastro'],
-    ['lances', '/lances-e-pagamento.html', 'Lances e pagamento'],
-    ['faq', '/faq.html', 'FAQ'],
-    ['artigos', '/artigos.html', 'Artigos'],
-    ['sobre', '/sobre.html', 'Sobre']
+    ['home', BASE + 'index.html', 'Início'],
+    ['como-funciona', BASE + 'como-funciona.html', 'Como funciona'],
+    ['cadastro', BASE + 'cadastro.html', 'Cadastro'],
+    ['lances', BASE + 'lances-e-pagamento.html', 'Lances e pagamento'],
+    ['faq', BASE + 'faq.html', 'FAQ'],
+    ['artigos', BASE + 'artigos.html', 'Artigos'],
+    ['sobre', BASE + 'sobre.html', 'Sobre']
   ];
 
   function navHTML() {
@@ -24,8 +30,8 @@
   }
 
   function brandHTML(light) {
-    return '<a class="brand' + (light ? ' brand--light' : '') + '" href="/br" aria-label="Blog Freitas Leilões — início">' +
-      '<img class="brand__logo" src="/images/logo-freitas.webp" alt="Freitas Leilões" width="153" height="60">' +
+    return '<a class="brand' + (light ? ' brand--light' : '') + '" href="' + BASE + 'index.html" aria-label="Blog Freitas Leilões — início">' +
+      '<img class="brand__logo" src="' + BASE + 'images/logo-freitas.webp" alt="Freitas Leilões" width="153" height="60">' +
       '<span class="brand__divider" aria-hidden="true"></span>' +
       '<span class="brand__text">' +
         '<span class="brand__name">Freitas Leilões</span>' +
@@ -37,15 +43,15 @@
     return '<div class="topbar"><div class="container topbar__inner">' +
         '<span>Conteúdo educativo sobre leilões online · atualizado em novembro de 2026</span>' +
         '<div class="topbar__links">' +
-          '<a href="/como-funciona.html">Como funciona</a>' +
-          '<a href="/faq.html">Perguntas frequentes</a>' +
+          '<a href="' + BASE + 'como-funciona.html">Como funciona</a>' +
+          '<a href="' + BASE + 'faq.html">Perguntas frequentes</a>' +
         '</div>' +
       '</div></div>' +
       '<header class="header" id="inicio">' +
         '<div class="container header__inner">' +
           brandHTML(false) +
           '<nav class="nav" id="menu-principal" aria-label="Principal">' + navHTML() + '</nav>' +
-          '<a class="btn btn--primary btn--sm header__cta" href="/cadastro.html">Guia de cadastro</a>' +
+          '<a class="btn btn--primary btn--sm header__cta" href="' + BASE + 'cadastro.html">Guia de cadastro</a>' +
           '<button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">' +
             '<span></span><span></span><span></span>' +
           '</button>' +
@@ -54,8 +60,8 @@
   }
 
   function trustHTML() {
-    return '<img src="/images/selos/leilao-seguro.webp" alt="Leilão Seguro" width="260" height="44" loading="lazy" decoding="async">' +
-      '<img src="/images/selos/ssl-site-seguro.webp" alt="SSL — Certificado Site Seguro" width="198" height="88" loading="lazy" decoding="async">';
+    return '<img src="' + BASE + 'images/selos/leilao-seguro.webp" alt="Leilão Seguro" width="260" height="44" loading="lazy" decoding="async">' +
+      '<img src="' + BASE + 'images/selos/ssl-site-seguro.webp" alt="SSL — Certificado Site Seguro" width="198" height="88" loading="lazy" decoding="async">';
   }
 
   function footerHTML() {
@@ -72,21 +78,21 @@
           '<div class="footer__col">' +
             '<h4>Navegue</h4>' +
             '<ul class="footer__links">' +
-              '<li><a href="/br">Início</a></li>' +
-              '<li><a href="/como-funciona.html">Como funciona</a></li>' +
-              '<li><a href="/cadastro.html">Cadastro e documentos</a></li>' +
-              '<li><a href="/artigos.html">Artigos</a></li>' +
-              '<li><a href="/faq.html">Perguntas frequentes</a></li>' +
+              '<li><a href="' + BASE + 'index.html">Início</a></li>' +
+              '<li><a href="' + BASE + 'como-funciona.html">Como funciona</a></li>' +
+              '<li><a href="' + BASE + 'cadastro.html">Cadastro e documentos</a></li>' +
+              '<li><a href="' + BASE + 'artigos.html">Artigos</a></li>' +
+              '<li><a href="' + BASE + 'faq.html">Perguntas frequentes</a></li>' +
             '</ul>' +
           '</div>' +
           '<div class="footer__col">' +
             '<h4>Guias essenciais</h4>' +
             '<ul class="footer__links">' +
-              '<li><a href="/lances-e-pagamento.html">Lances e pagamento</a></li>' +
-              '<li><a href="/retirada-e-documentacao.html">Retirada e documentação</a></li>' +
-              '<li><a href="/glossario.html">Glossário do leilão</a></li>' +
-              '<li><a href="/sobre.html">Sobre o blog</a></li>' +
-              '<li><a href="/contato.html">Contato</a></li>' +
+              '<li><a href="' + BASE + 'lances-e-pagamento.html">Lances e pagamento</a></li>' +
+              '<li><a href="' + BASE + 'retirada-e-documentacao.html">Retirada e documentação</a></li>' +
+              '<li><a href="' + BASE + 'glossario.html">Glossário do leilão</a></li>' +
+              '<li><a href="' + BASE + 'sobre.html">Sobre o blog</a></li>' +
+              '<li><a href="' + BASE + 'contato.html">Contato</a></li>' +
             '</ul>' +
           '</div>' +
           '<div class="footer__col">' +
