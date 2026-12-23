@@ -470,6 +470,9 @@ function wire() {
 }
 
 // Histórico de lances
+function firstName(name) {
+  return String(name || '').split(/[\s.]+/)[0] || name;
+}
 function renderHistory(list) {
   var last = document.getElementById('d-last');
   var lastDate = document.getElementById('d-last-date');
@@ -477,7 +480,7 @@ function renderHistory(list) {
   var tb = document.getElementById('bid-history');
   if (list && list.length) {
     var top = list[0];
-    if (last) last.textContent = top.userLabel;
+    if (last) last.textContent = firstName(top.userLabel);
     if (lastDate) lastDate.textContent = new Date(top.time).toLocaleDateString('pt-BR') + ' ' + new Date(top.time).toLocaleTimeString('pt-BR');
     if (priceEl) priceEl.textContent = window.NL_BRL(top.amount);
   } else {
@@ -487,7 +490,7 @@ function renderHistory(list) {
   if (!tb) return;
   tb.innerHTML = (list && list.length)
     ? list.map(function (b) {
-        return '<tr><td>' + esc(b.userLabel) + '</td><td>' + window.NL_BRL(b.amount) + '</td><td>' +
+        return '<tr><td>' + esc(firstName(b.userLabel)) + '</td><td>' + window.NL_BRL(b.amount) + '</td><td>' +
           new Date(b.time).toLocaleDateString('pt-BR') + '</td></tr>';
       }).join('')
     : '<tr><td colspan="3" class="muted">Ainda não há lances para este lote. Seja o primeiro.</td></tr>';

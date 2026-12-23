@@ -3,9 +3,9 @@
   'use strict';
 
   var EMAIL = 'atendimento@freitasleiloes.com.br';
-  var PHONE = '(51) 99513-4522';
-  var PHONE_LINK = '+5551995134522';
-  var WHATSAPP = 'https://wa.me/5551995134522?text=' + encodeURIComponent('Olá! Vim pelo Blog Freitas Leilões e tenho uma dúvida sobre leilões.');
+  var PHONE = '(11) 94726-1786';
+  var PHONE_LINK = '+5511947261786';
+  var WHATSAPP = 'https://wa.me/5511947261786?text=' + encodeURIComponent('Olá! Vim pelo Blog Freitas Leilões e tenho uma dúvida sobre leilões.');
 
   var NAV = [
     ['home', '/br', 'Início'],
@@ -95,7 +95,7 @@
             '<a href="tel:' + PHONE_LINK + '">' + PHONE + '</a><br>' +
             '<a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp ' + PHONE + '</a></p>' +
             '<h4>Atendimento</h4>' +
-            '<p class="footer__muted">Seg. a sex., das 8h às 18h<br>BR 386, S/N - KM 431<br>Nova Santa Rita — RS</p>' +
+            '<p class="footer__muted">Seg. a sex., das 8h às 18h<br>Av. Juscelino Kubitschek de Oliveira, 1360<br>Santa Bárbara d\'Oeste — SP</p>' +
           '</div>' +
         '</div>' +
         '<div class="footer__bottom"><div class="container">' +

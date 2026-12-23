@@ -128,7 +128,8 @@
       ['como-funciona.html', 'Como funciona'],
       ['faq.html', 'FAQ'],
       ['sobre.html', 'Sobre'],
-      ['contato.html', 'Contato']
+      ['contato.html', 'Contato'],
+      ['Blog F/', 'Blog']
     ].map(function (l) { return '<a href="' + l[0] + '">' + l[1] + '</a>'; }).join('');
   }
 
@@ -210,6 +211,7 @@
       '<li><a href="como-funciona.html">Como funciona</a></li>' +
       '<li><a href="edital.html">Edital do leilão</a></li>' +
       '<li><a href="faq.html">Perguntas frequentes</a></li>' +
+      '<li><a href="Blog F/">Blog</a></li>' +
       '</ul></div>' +
       '<div class="footer__col"><h4>Legal</h4><ul class="footer__links">' +
       '<li><a href="politicas.html#privacidade">Política de privacidade</a></li>' +
