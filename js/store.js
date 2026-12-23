@@ -268,8 +268,9 @@
           return { userLabel: h.display_name, amount: Number(h.amount), time: Date.parse(h.created_at), real: true };
         });
         if (real.length) {
-          window._nlHasRealBids = true;
-          return real.concat(sim, demo).sort(function (a, b) { return b.time - a.time; });
+          var minReal = real.reduce(function (m, b) { return Math.min(m, b.amount); }, Infinity);
+          var kept = imported.filter(function (b) { return b.amount < minReal; });
+          return real.concat(kept, sim, demo).sort(function (a, b) { return b.time - a.time; });
         }
         return imported.concat(sim, demo).sort(function (a, b) { return b.time - a.time; });
       }, function () { return imported.concat(sim, demo).sort(function (a, b) { return b.time - a.time; }); });
