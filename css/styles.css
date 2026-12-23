@@ -76,8 +76,7 @@ img{max-width:100%;display:block}
 .btn--ghost:hover{border-color:var(--teal);color:var(--teal-600);background:var(--teal-50)}
 .btn--danger{background:#fff;border-color:#fca5a5;color:#dc2626}
 .btn--danger:hover{background:#fef2f2;border-color:#dc2626;color:#b91c1c}
-@keyframes pulse-bid{0%{transform:scale(1);box-shadow:0 4px 14px rgba(239,68,68,.3),0 0 0 0 rgba(239,68,68,.5)}40%{transform:scale(1.04);box-shadow:0 6px 20px rgba(239,68,68,.35),0 0 0 10px rgba(239,68,68,.2)}70%{box-shadow:0 4px 14px rgba(239,68,68,.3),0 0 0 18px rgba(239,68,68,0)}100%{transform:scale(1);box-shadow:0 4px 14px rgba(239,68,68,.3),0 0 0 0 rgba(239,68,68,0)}}
-.btn--pulse{animation:pulse-bid 1.8s ease-in-out infinite}
+.btn--pulse{}
 .btn--lime{background:var(--lime);color:var(--teal-900);box-shadow:0 8px 18px rgba(16,34,70,.18)}
 .btn--lime:hover{background:var(--lime-600);color:var(--teal-950);transform:translateY(-1px)}
 .btn--block{width:100%;margin-top:.85rem}
@@ -1138,14 +1137,6 @@ a.stat:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
   50%{transform:scale(1.05);box-shadow:0 0 0 6px rgba(225,29,42,0)}
 }
 
-/* Botão "Dar lance" pulsante */
-#d-bid{animation:bidPulse 1.6s ease-in-out infinite}
-#d-bid:hover{animation:none}
-@keyframes bidPulse{
-  0%,100%{box-shadow:0 0 0 0 rgba(16,34,70,.45)}
-  50%{box-shadow:0 0 0 12px rgba(16,34,70,0)}
-}
-@media (prefers-reduced-motion:reduce){#d-bid{animation:none}}
 
 /* Logo splash (entrada da página) */
 .header .brand__logo{animation:logoBoot .8s cubic-bezier(.34,1.56,.64,1) both}
