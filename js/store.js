@@ -265,9 +265,13 @@
       }
       return supa.rpc('lot_bid_history', { p_lot_id: lotId }).then(function (r) {
         var real = r.error || !r.data ? [] : r.data.map(function (h) {
-          return { userLabel: h.display_name, amount: Number(h.amount), time: Date.parse(h.created_at) };
+          return { userLabel: h.display_name, amount: Number(h.amount), time: Date.parse(h.created_at), real: true };
         });
-        return real.concat(imported, sim, demo).sort(function (a, b) { return b.time - a.time; });
+        if (real.length) {
+          window._nlHasRealBids = true;
+          return real.concat(sim, demo).sort(function (a, b) { return b.time - a.time; });
+        }
+        return imported.concat(sim, demo).sort(function (a, b) { return b.time - a.time; });
       }, function () { return imported.concat(sim, demo).sort(function (a, b) { return b.time - a.time; }); });
     },
 

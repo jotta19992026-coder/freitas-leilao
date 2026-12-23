@@ -494,11 +494,13 @@ function renderHistory(list) {
 }
 function loadHistory() {
   if (!lot || !lot.id) return;
+  // Se já houver lances reais (do Supabase), não misturar com fictícios
+  if (window._nlHasRealBids) return;
   var importedRows = (window.NL_IMPORTED_BIDS && window.NL_IMPORTED_BIDS[String(lot.id)]) || [];
   if (importedRows.length) {
     var rows = importedRows.map(function (b) {
       return { userLabel: b[0], amount: Number(b[1]), time: Date.parse(b[2]) };
-    }).sort(function (a, b) { return b.amount - a.amount; });
+    }).sort(function (a, b) { return b.time - a.time; });
     renderHistory(rows);
   }
 }

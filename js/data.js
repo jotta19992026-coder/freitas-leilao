@@ -56,6 +56,8 @@ window.NL_BRL = function (v) {
 })();
 
 // Lances fictícios — 90% nomes masculinos, 10% femininos, min 10 lances, teto 50% FIPE.
+// Ordem cronológica crescente: lances menores são mais antigos, maior lance é o mais recente.
+// Lances fictícios NUNCA cobrem lances reais (do Supabase).
 (function () {
   var lots = window.NL_LOTS;
   if (!lots || !lots.length) return;
@@ -77,24 +79,29 @@ window.NL_BRL = function (v) {
     var inc = Math.max(100, Math.round(base * 0.01 / 100) * 100);
     var rows = [];
     var today = new Date();
+    var valores = [];
+    for (var i = 0; i < n; i++) {
+      var valor = base + Math.round((i + 1) * inc * (0.5 + ((seed + i) % 5) / 10));
+      if (valor > teto) valor = teto;
+      valores.push(valor);
+    }
+    valores.sort(function (a, b) { return a - b; });
     for (var i = 0; i < n; i++) {
       var useFem = ((seed + i) % 10 === 0);
       var nome = useFem
         ? fem[(seed + i) % fem.length]
         : masc[(seed + i * 3) % masc.length];
-      var valor = base + Math.round((i + 1) * inc * (0.5 + ((seed + i) % 5) / 10));
-      if (valor > teto) valor = teto;
-      var daysAgo = Math.max(0, n - i - 1);
+      var daysAgo = n - i - 1;
       var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - daysAgo);
       var dateStr = d.getFullYear() + '-' +
         String(d.getMonth() + 1).padStart(2, '0') + '-' +
         String(d.getDate()).padStart(2, '0');
-      rows.push([nome, valor, dateStr]);
+      rows.push([nome, valores[i], dateStr]);
     }
-    rows.sort(function (a, b) { return b[1] - a[1]; });
     bids[String(l.id)] = rows;
   });
   window.NL_IMPORTED_BIDS = bids;
+  window.NL_FICTIONAL_SOURCE = true;
 })();
 
 // Informações complementares do veículo, derivadas de forma estável a partir do id.
