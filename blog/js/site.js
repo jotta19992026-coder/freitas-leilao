@@ -31,7 +31,7 @@
 
   function brandHTML(light) {
     return '<a class="brand' + (light ? ' brand--light' : '') + '" href="' + BASE + 'index.html" aria-label="Blog Freitas Leilões — início">' +
-      '<img class="brand__logo" src="' + BASE + 'images/Logo-Freitas-F-Branco.png" alt="Freitas Leilões" width="48" height="48">' +
+      '<img class="brand__logo" src="' + BASE + 'images/logo-freitas-f-azul.png" alt="Freitas Leilões" width="43" height="48">' +
       '<span class="brand__divider" aria-hidden="true"></span>' +
       '<span class="brand__text">' +
         '<span class="brand__name">Freitas Leilões</span>' +
@@ -347,6 +347,15 @@
 
   mount('site-header', headerHTML());
   mount('site-footer', footerHTML());
+
+  var wpp = document.createElement('a');
+  wpp.className = 'whatsapp';
+  wpp.href = WHATSAPP;
+  wpp.target = '_blank';
+  wpp.rel = 'noopener';
+  wpp.setAttribute('aria-label', 'Falar no WhatsApp');
+  wpp.innerHTML = '<img src="' + BASE + 'images/whatsapp-icon.png" width="48" height="48" alt="WhatsApp">';
+  document.body.appendChild(wpp);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', wire);
   } else {
