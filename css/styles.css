@@ -857,6 +857,11 @@ a.stat:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
  .auth-card .field input{width:100%;border:1px solid var(--card-line);border-radius:0;padding:.75rem 1rem;font-size:.95rem;background:#fafbfa;color:var(--ink);transition:.15s}
  .auth-card .field input:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(14,107,91,.12)}
  .auth-card .field input::placeholder{color:#93A5A0}
+ .field--pass{position:relative}
+ .field--pass input[type=password],.field--pass input[type=text]{padding-right:2.8rem}
+ .pass-toggle{position:absolute;right:.6rem;bottom:.55rem;background:none;border:none;cursor:pointer;padding:.3rem;color:#8899a6;line-height:0;transition:color .15s}
+ .pass-toggle:hover{color:var(--navy,#0B1A38)}
+ .pass-toggle svg{width:20px;height:20px;display:block}
  .auth-card .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
  .auth-card .btn{font-size:.95rem;padding:.85rem}
  .auth-card .form__msg{margin:.5rem 0 0;font-size:.85rem;min-height:1.1em}
