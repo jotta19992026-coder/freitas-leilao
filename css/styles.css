@@ -646,10 +646,10 @@ a.stat:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
   .lot-slider__track .lot__body>.btn,.auction-row .lot__body>.btn,.auction-row--grid .lot__body>.btn,.lots .lot__body>.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:34px;margin-top:auto;padding:.5rem .25rem;font-size:.74rem;line-height:1.2;text-align:center;white-space:normal}
   /* Regulamento: tabela em bloco vertical no mobile */
   .doc .meta-table,.doc .meta-table tbody,.doc .meta-table tr{display:block}
-  .doc .meta-table tr{margin-bottom:.5rem;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
-  .doc .meta-table td{display:block;width:100% !important;border:none;border-bottom:1px solid var(--line);padding:.5rem .7rem}
+  .doc .meta-table tr{margin-bottom:.5rem;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:visible}
+  .doc .meta-table td{display:block;width:100% !important;border:none;border-bottom:1px solid var(--line);padding:.5rem .7rem;overflow-wrap:break-word;word-break:break-word;white-space:normal}
   .doc .meta-table td:last-child{border-bottom:none}
-  .doc .meta-table td:first-child{border-radius:0}
+  .doc .meta-table td:first-child{border-radius:0;width:100% !important}
 }
 @media (max-width:400px){
   .header__inner{gap:.4rem .45rem;padding:.5rem 14px .55rem}
@@ -909,6 +909,7 @@ a.stat:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .doc p,.doc li{color:#374655;overflow-wrap:break-word;word-break:break-word}
 .doc ol,.doc ul{padding-left:1.2rem}
 .doc .meta-table{width:100%;border-collapse:collapse;margin:1rem 0}
+.doc .meta-table{table-layout:fixed}
 .doc .meta-table td{border:1px solid var(--line);padding:.6rem .8rem;font-size:.9rem;overflow-wrap:break-word;word-break:break-word}
 .doc .meta-table td:first-child{background:var(--bg-alt);font-weight:600;color:var(--teal-900);width:40%}
 .doc__actions{display:flex;gap:.6rem;margin:1.5rem 0 0;flex-wrap:wrap}
