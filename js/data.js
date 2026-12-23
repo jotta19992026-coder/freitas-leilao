@@ -62,14 +62,14 @@ window.NL_BRL = function (v) {
   var lots = window.NL_LOTS;
   if (!lots || !lots.length) return;
   var masc = [
-    'Lucas S.', 'Enzo M.', 'Davi R.', 'Gabriel T.', 'Arthur L.',
-    'Heitor P.', 'Bernardo C.', 'Theo F.', 'Miguel A.', 'Nicolas B.',
-    'Pietro G.', 'Lorenzo D.', 'Rafael K.', 'Caio V.', 'Murilo H.',
-    'Gustavo N.', 'Felipe R.', 'Matheus C.', 'Leonardo S.', 'Daniel P.',
-    'Henrique M.', 'Samuel T.', 'Bruno L.', 'Vitor A.', 'André F.',
-    'Rodrigo B.', 'Thiago W.', 'Diego O.', 'Marcos V.', 'Igor D.'
+    'Lucas', 'Enzo', 'Davi', 'Gabriel', 'Arthur',
+    'Heitor', 'Bernardo', 'Theo', 'Miguel', 'Nicolas',
+    'Pietro', 'Lorenzo', 'Rafael', 'Caio', 'Murilo',
+    'Gustavo', 'Felipe', 'Matheus', 'Leonardo', 'Daniel',
+    'Henrique', 'Samuel', 'Bruno', 'Vitor', 'André',
+    'Rodrigo', 'Thiago', 'Diego', 'Marcos', 'Igor'
   ];
-  var fem = ['Valentina R.', 'Helena S.', 'Alice M.'];
+  var fem = ['Valentina', 'Helena', 'Alice'];
   var bids = {};
   lots.forEach(function (l) {
     var seed = (l.id || 1) * 13 + 7;
@@ -80,9 +80,12 @@ window.NL_BRL = function (v) {
     var rows = [];
     var today = new Date();
     var valores = [];
+    var usado = {};
     for (var i = 0; i < n; i++) {
       var valor = base + Math.round((i + 1) * inc * (0.5 + ((seed + i) % 5) / 10));
       if (valor > teto) valor = teto;
+      while (usado[valor]) valor += Math.max(50, Math.round(inc * 0.1));
+      usado[valor] = true;
       valores.push(valor);
     }
     valores.sort(function (a, b) { return a - b; });
